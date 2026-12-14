@@ -1,0 +1,221 @@
+{
+  "name": "grimey_piano_fm_90",
+  "description": "Grimey 90s East Coast piano loop: dark, dissonant octave figure in F phrygian, sampled-off-vinyl feel, 90 bpm, 2 bars",
+  "bpm": 90,
+  "key": "F phrygian",
+  "bars": 2,
+  "swing": 0.15,
+  "seed": 7,
+  "character": {
+    "preset": "dirty",
+    "pitch_cents": 5
+  },
+  "tracks": [
+    {
+      "name": "piano_octaves",
+      "instrument": "piano",
+      "part": "notes",
+      "params": {
+        "brightness": 0.42,
+        "release": 0.25
+      },
+      "humanize": {
+        "timing_ms": 7,
+        "velocity": 0.08
+      },
+      "volume": 0,
+      "pan": -0.08,
+      "notes": [
+        [
+          "F3+F4",
+          0,
+          0.75,
+          1.0
+        ],
+        [
+          "Gb3+Gb4",
+          0.75,
+          0.75,
+          0.85
+        ],
+        [
+          "F3+F4",
+          1.5,
+          1.0,
+          0.9
+        ],
+        [
+          "B3+B4",
+          2.5,
+          1.5,
+          0.95
+        ],
+        [
+          "F3+F4",
+          4,
+          0.75,
+          1.0
+        ],
+        [
+          "Gb3+Gb4",
+          4.75,
+          0.75,
+          0.85
+        ],
+        [
+          "Ab3+Ab4",
+          5.5,
+          0.5,
+          0.8
+        ],
+        [
+          "G3+G4",
+          6,
+          0.5,
+          0.85
+        ],
+        [
+          "Gb3+Gb4",
+          6.5,
+          1.5,
+          0.9
+        ]
+      ],
+      "fx": [
+        {
+          "type": "highpass",
+          "freq": 110
+        },
+        {
+          "type": "wobble",
+          "cents": 7,
+          "rate": 0.5,
+          "flutter": 1.2,
+          "stereo": 0.0
+        },
+        {
+          "type": "eq",
+          "low": -3,
+          "mid": 3,
+          "high": 2
+        },
+        {
+          "type": "reverb",
+          "decay": 1.4,
+          "mix": 0.16,
+          "damping": 0.7
+        }
+      ]
+    },
+    {
+      "name": "low_cluster",
+      "instrument": "piano",
+      "part": "notes",
+      "params": {
+        "brightness": 0.3
+      },
+      "volume": -11,
+      "pan": 0.1,
+      "notes": [
+        [
+          "F2+C3+Gb3",
+          0,
+          2.5,
+          0.8
+        ],
+        [
+          "F2+B2+Gb3",
+          4,
+          2.0,
+          0.75
+        ]
+      ],
+      "fx": [
+        {
+          "type": "highpass",
+          "freq": 90
+        },
+        {
+          "type": "lowpass",
+          "freq": 1800
+        },
+        {
+          "type": "reverb",
+          "decay": 1.8,
+          "mix": 0.2,
+          "damping": 0.8
+        }
+      ]
+    },
+    {
+      "name": "high_ghost",
+      "instrument": "piano",
+      "part": "notes",
+      "params": {
+        "brightness": 0.35
+      },
+      "volume": -15,
+      "pan": 0.35,
+      "notes": [
+        [
+          "C6",
+          3,
+          1,
+          0.6
+        ],
+        [
+          "B5",
+          7,
+          1,
+          0.55
+        ]
+      ],
+      "fx": [
+        {
+          "type": "wobble",
+          "cents": 12,
+          "rate": 0.4,
+          "stereo": 0.0
+        },
+        {
+          "type": "reverb",
+          "decay": 2.5,
+          "mix": 0.4
+        }
+      ]
+    }
+  ],
+  "master": {
+    "fx": [
+      {
+        "type": "saturate",
+        "amount": 0.35,
+        "warmth": 0.7
+      },
+      {
+        "type": "lofi",
+        "wow": 0.25,
+        "bits": 12,
+        "rate": 26040,
+        "hiss": 0.25,
+        "crackle": 0.4,
+        "tone": 8000
+      },
+      {
+        "type": "highpass",
+        "freq": 70
+      },
+      {
+        "type": "compressor",
+        "threshold": -14,
+        "ratio": 2.5
+      },
+      {
+        "type": "limiter",
+        "input": 0,
+        "ceiling": -1
+      }
+    ],
+    "normalize": -1.0
+  }
+}
