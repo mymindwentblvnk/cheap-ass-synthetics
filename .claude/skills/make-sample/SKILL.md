@@ -31,7 +31,8 @@ You can't hear the output, so you work like a producer reading meters: design de
 
 7. **Ask whether to promote.** After delivering a loop, always ask the user if they want to promote it to `generated/`
    (the curated keeper folder, committed to git; `out/` is scratch and ignored). On yes:
-   `uv run synth promote <name>` (add `--stems` if they want stems), then offer to commit it. Never promote without asking.
+   `uv run synth promote <name>` — finished loop only (wav + mid + spec), **no stems** (they're reproducible from the spec);
+   don't ask about stems. Then offer to commit it. Never promote without asking.
 
 Iterate on feedback by editing the spec (keep a new file per variation: `<name>_v2.json`) so earlier versions stay reproducible. Changing `seed` gives a different "performance" of the same part.
 

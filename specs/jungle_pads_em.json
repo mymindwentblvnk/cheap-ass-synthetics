@@ -1,0 +1,141 @@
+{
+  "name": "jungle_pads_em",
+  "description": "Atmospheric 90s-jungle pads in E minor at 160 bpm: lush M1-style main pad, string layer, high shimmer. Pads only.",
+  "bpm": 160,
+  "key": "E minor",
+  "bars": 16,
+  "seed": 5,
+  "progression": [
+    "Em9:4",
+    "Cmaj9:4",
+    "Am9:4",
+    "Bm7:4"
+  ],
+  "character": {
+    "preset": "warm",
+    "pitch_cents": 3
+  },
+  "tracks": [
+    {
+      "name": "main_pad",
+      "instrument": "m1_pad",
+      "part": "chords",
+      "voicing": "spread",
+      "octave": 4,
+      "params": {
+        "air": 0.6,
+        "attack": 1.5,
+        "release": 2.5,
+        "cutoff": 3200
+      },
+      "volume": 0,
+      "fx": [
+        {
+          "type": "autofilter",
+          "low": 900,
+          "high": 6500,
+          "rate": "8/1",
+          "q": 0.9
+        },
+        {
+          "type": "chorus",
+          "rate": 0.3,
+          "depth": 4,
+          "mix": 0.25
+        },
+        {
+          "type": "reverb",
+          "decay": 5,
+          "mix": 0.4,
+          "predelay": "1/16",
+          "width": 0.6
+        }
+      ]
+    },
+    {
+      "name": "strings",
+      "instrument": "strings",
+      "part": "chords",
+      "voicing": "shell",
+      "octave": 4,
+      "params": {
+        "attack": 2.0,
+        "release": 2.5,
+        "cutoff": 4500
+      },
+      "pan": -0.2,
+      "volume": -9,
+      "fx": [
+        {
+          "type": "wobble",
+          "cents": 5,
+          "rate": 0.3,
+          "stereo": 0.1
+        },
+        {
+          "type": "reverb",
+          "decay": 6,
+          "mix": 0.45,
+          "width": 0.6
+        }
+      ]
+    },
+    {
+      "name": "shimmer",
+      "instrument": "pad",
+      "part": "chords",
+      "voicing": "power",
+      "octave": 5,
+      "params": {
+        "cutoff": 9000,
+        "attack": 2.5,
+        "release": 3,
+        "detune": 12,
+        "voices": 4
+      },
+      "pan": 0.25,
+      "volume": -9,
+      "fx": [
+        {
+          "type": "highpass",
+          "freq": 700
+        },
+        {
+          "type": "delay",
+          "time": "3/8",
+          "feedback": 0.5,
+          "mix": 0.35,
+          "tone": 5000
+        },
+        {
+          "type": "reverb",
+          "decay": 8,
+          "mix": 0.6,
+          "width": 0.6
+        }
+      ]
+    }
+  ],
+  "master": {
+    "fx": [
+      {
+        "type": "highpass",
+        "freq": 120
+      },
+      {
+        "type": "eq",
+        "high": 3
+      },
+      {
+        "type": "compressor",
+        "threshold": -20,
+        "ratio": 2
+      },
+      {
+        "type": "limiter",
+        "input": 3,
+        "ceiling": -1
+      }
+    ]
+  }
+}
