@@ -1,0 +1,204 @@
+{
+  "name": "grimey_piano_fm_90_v2",
+  "description": "Grimey 90s East Coast piano, v2: heavy old grand left to rot in a mansion basement. Dark dissonant octave figure in F phrygian, 90 bpm, 2 bars",
+  "bpm": 90,
+  "key": "F phrygian",
+  "bars": 2,
+  "swing": 0.12,
+  "seed": 7,
+  "character": {
+    "preset": "warm",
+    "pitch_cents": 2
+  },
+  "tracks": [
+    {
+      "name": "right_hand",
+      "instrument": "old_piano",
+      "part": "notes",
+      "params": {
+        "age": 0.75,
+        "brightness": 0.6,
+        "body": 0.7,
+        "mech": 0.6,
+        "width": 0.5,
+        "release": 0.4
+      },
+      "humanize": {
+        "timing_ms": 9,
+        "velocity": 0.08
+      },
+      "volume": 0,
+      "pan": 0.05,
+      "notes": [
+        [
+          "F3+F4",
+          0,
+          0.9,
+          1.0
+        ],
+        [
+          "Gb3+Gb4",
+          0.75,
+          0.9,
+          0.82
+        ],
+        [
+          "F3+F4",
+          1.5,
+          1.1,
+          0.9
+        ],
+        [
+          "B3+B4",
+          2.5,
+          1.5,
+          0.95
+        ],
+        [
+          "F3+F4",
+          4,
+          0.9,
+          1.0
+        ],
+        [
+          "Gb3+Gb4",
+          4.75,
+          0.9,
+          0.82
+        ],
+        [
+          "Ab3+Ab4",
+          5.5,
+          0.6,
+          0.78
+        ],
+        [
+          "G3+G4",
+          6,
+          0.6,
+          0.84
+        ],
+        [
+          "Gb3+Gb4",
+          6.5,
+          1.5,
+          0.92
+        ]
+      ]
+    },
+    {
+      "name": "left_hand",
+      "instrument": "old_piano",
+      "part": "notes",
+      "params": {
+        "age": 0.75,
+        "brightness": 0.5,
+        "body": 0.8,
+        "mech": 0.7,
+        "width": 0.4,
+        "release": 0.6
+      },
+      "humanize": {
+        "timing_ms": 6,
+        "velocity": 0.05
+      },
+      "volume": -4,
+      "pan": -0.1,
+      "notes": [
+        [
+          "F1+F2",
+          0,
+          3.8,
+          0.95
+        ],
+        [
+          "F1+F2",
+          4,
+          2.4,
+          0.9
+        ],
+        [
+          "Gb1+Gb2",
+          6.5,
+          1.4,
+          0.8
+        ]
+      ]
+    },
+    {
+      "name": "high_ghost",
+      "instrument": "old_piano",
+      "part": "notes",
+      "params": {
+        "age": 0.9,
+        "brightness": 0.35,
+        "body": 0.5,
+        "mech": 0.3
+      },
+      "volume": -13,
+      "pan": 0.3,
+      "notes": [
+        [
+          "C6",
+          3,
+          1,
+          0.55
+        ],
+        [
+          "B5",
+          7,
+          1,
+          0.5
+        ]
+      ]
+    }
+  ],
+  "master": {
+    "fx": [
+      {
+        "type": "eq",
+        "bands": [
+          {
+            "type": "highpass",
+            "freq": 45
+          },
+          {
+            "type": "peak",
+            "freq": 320,
+            "gain": 2.0,
+            "q": 1.0
+          },
+          {
+            "type": "highshelf",
+            "freq": 6000,
+            "gain": -1.5
+          }
+        ]
+      },
+      {
+        "type": "reverb",
+        "decay": 1.1,
+        "mix": 0.26,
+        "predelay": 0.008,
+        "damping": 0.8,
+        "width": 0.7
+      },
+      {
+        "type": "tape",
+        "drive": 0.08,
+        "wow": 2.5,
+        "flutter": 0.6,
+        "hiss": 0.12,
+        "tone": 9000,
+        "bump": 1.0
+      },
+      {
+        "type": "noisefloor",
+        "hiss": 0.08,
+        "hum": 0.05,
+        "mains": 60
+      }
+    ],
+    "normalize": -1.0
+  }
+}

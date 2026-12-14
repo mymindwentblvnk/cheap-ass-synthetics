@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 import numpy as np
+from scipy import signal
 
 from .dsp import adsr, fade_in, filt, gate_fade, pulse, saw, sine, tv_lowpass
 
@@ -182,7 +183,104 @@ def piano(freq, dur, vel, sr, rng, brightness=0.5, decay=None, release=0.3, **_)
     return y * vel * 0.35
 
 
-@instrument("epiano", "Electric piano (FM tine, Rhodes-ish). Lovely with 'tremolo' and 'chorus'.", octave=4, voicing="spread",
+def _soundboard_ir(sr: int, seed: int, age: float) -> np.ndarray:
+    """Short woody body response: decaying noise through a few broad wooden resonances."""
+    r = np.random.default_rng(seed)
+    n = int(0.09 * sr)
+    t = np.arange(n) / sr
+    x = r.standard_normal(n) * np.exp(-t / 0.018)
+    body = np.zeros(n)
+    for f, g, q in ((110, 1.0, 2.5), (230, 0.9, 3.0), (420, 0.7, 3.0), (780, 0.5, 2.5), (1500, 0.3, 2.0)):
+        body += g * filt(x, "bandpass", f * (1 - 0.06 * age), sr, q)
+    body = filt(body, "lowpass", 4500 - 2000 * age, sr)
+    ir = np.zeros(n)
+    ir[0] = 1.0  # direct string sound
+    ir += 0.6 * body / (np.sqrt(np.sum(body ** 2)) + 1e-9)  # unit-energy body: colours, does not swamp
+    return ir
+
+
+@instrument("old_piano", "Heavy acoustic grand (3-string unisons, hammer felt, soundboard, dampers). "
+            "'age' detunes unisons/keys and dulls the felt: 0 = concert grand, 0.5 = neglected, 1 = basement wreck.",
+            octave=4, voicing="spread",
+            params={"age": "0-1 neglect: unison/key detune, dull felt, damper noise (0.5)",
+                    "brightness": "0-1 hammer hardness (0.5)", "decay": "s T60 at C4 (12)",
+                    "release": "s damper time (0.35)", "body": "0-1 soundboard/wood (0.6)",
+                    "mech": "0-1 key/hammer/damper noise (0.5)", "width": "0-1 stereo spread (0.5)"})
+def old_piano(freq, dur, vel, sr, rng, age=0.5, brightness=0.5, decay=12.0, release=0.35, body=0.6,
+              mech=0.5, width=0.5, **_):
+    # per-KEY randomness (same key = same out-of-tune-ness every time), per-strike randomness from rng
+    key = int(round(12 * np.log2(freq / 440.0))) + 69
+    kr = np.random.default_rng(1000 + key)
+    freq = freq * 2 ** (kr.normal(0, 6 * age) / 1200)            # the whole key has drifted
+    T60 = float(np.clip(decay * (261.6 / freq) ** 0.75, 1.2, 28))  # bass rings for ages, treble short
+    has_damper = key < 89
+    sound_len = min(dur + release * (1 + 2.5 * (key < 48)), T60) if has_damper else T60
+    n = int(sound_len * sr) + 1
+    t = np.arange(n) / sr
+    nyq = sr * 0.45
+
+    n_str = 1 if key < 34 else (2 if key < 46 else 3)
+    spread = 0.4 + 5.0 * age                                       # cents between unison strings
+    offs = kr.normal(0, spread, n_str) if n_str > 1 else np.zeros(1)
+    offs -= offs.mean()
+    B = 0.00008 * (freq / 261.6) ** 1.1 + (0.0004 if key < 40 else 0.0)  # inharmonicity
+    x0 = 1 / 7.6 + kr.uniform(-0.01, 0.01)                         # hammer strike point
+    felt = (900 + 9000 * brightness * vel ** 1.3) * (1 - 0.25 * age)  # hammer spectral cutoff
+    out = np.zeros((n, 2))
+    asum = 0.0
+    pans = np.linspace(-1, 1, n_str) * width if n_str > 1 else np.zeros(1)
+    for s in range(n_str):
+        f0 = freq * 2 ** (offs[s] / 1200)
+        y = np.zeros(n)
+        for k in range(1, 60):
+            fk = k * f0 * np.sqrt(1 + B * k * k)
+            if fk > nyq:
+                break
+            a = abs(np.sin(np.pi * k * x0)) / k ** 0.8 / (1 + (fk / felt) ** 1.5)
+            if a < 1e-4:
+                continue
+            if s == 0:
+                asum += a
+            tau = T60 / 6.9 / (1 + (fk / 1800) ** 1.2)
+            # two-stage decay: fast "prompt sound" then long "aftersound" (unison coupling)
+            env = 0.6 * np.exp(-t / (tau * 0.22)) + 0.4 * np.exp(-t / tau)
+            ph = rng.uniform(0, 2 * np.pi)
+            y += a * env * np.sin(2 * np.pi * fk * t + ph)
+        gl, gr = np.cos((pans[s] + 1) * np.pi / 4), np.sin((pans[s] + 1) * np.pi / 4)
+        out[:, 0] += y * gl
+        out[:, 1] += y * gr
+    out /= np.sqrt(n_str) * max(asum, 1e-6) ** 0.7  # tame loudness of partial-rich bass notes
+
+    # hammer knock + key bottoming: a short woody thump and felt noise at the onset
+    m = min(n, int(0.06 * sr))
+    tm = np.arange(m) / sr
+    thump = np.sin(2 * np.pi * (95 + 40 * rng.uniform()) * tm) * np.exp(-tm / 0.012)
+    noise = filt(rng.standard_normal(m), "bandpass", 900 + 1500 * vel, sr, 0.8) * np.exp(-tm / 0.006)
+    knock = (0.5 * thump + 0.6 * noise) * (0.04 + 0.12 * mech) * vel
+    out[:m] += knock[:, None]
+
+    # soundboard / case body
+    if body > 0:
+        ir = _soundboard_ir(sr, 7, age)
+        ir = (1 - body) * np.eye(1, len(ir), 0).ravel() + body * ir
+        out = signal.fftconvolve(out, ir[:, None], axes=0)[:n]
+
+    out = fade_in(out, sr, 1.0)
+    if has_damper and dur < T60:
+        g = int(dur * sr)
+        if g < n:
+            rel = release * (1 + 2.5 * (key < 48))
+            out = gate_fade(out, dur, rel, sr)
+            # old felt: damper lands with a soft thud and a little buzz
+            d = min(n - g, int(0.05 * sr))
+            if d > 0 and mech > 0:
+                td = np.arange(d) / sr
+                thud = filt(rng.standard_normal(d), "lowpass", 600, sr) * np.exp(-td / 0.01)
+                out[g:g + d] += (thud * 0.03 * mech * (0.5 + age) * vel)[:, None]
+    return out * vel * 0.28
+
+
+@instrument("epiano","Electric piano (FM tine, Rhodes-ish). Lovely with 'tremolo' and 'chorus'.", octave=4, voicing="spread",
             params={"bell": "0-1 tine attack (0.4)", "decay": "s (auto)", "bark": "0-1 drive at high velocity (0.3)"})
 def epiano(freq, dur, vel, sr, rng, bell=0.4, decay=None, release=0.25, bark=0.3, **_):
     T = decay or float(np.clip(4.5 * (261.6 / freq) ** 0.5, 1.0, 8))
