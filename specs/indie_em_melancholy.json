@@ -1,0 +1,68 @@
+{
+  "name": "indie_em_melancholy",
+  "description": "Indie guitar loop in E minor, melancholic progression, slow rhythm",
+  "bpm": 72,
+  "key": "E minor",
+  "time_signature": "4/4",
+  "bars": 8,
+  "swing": 0.1,
+  "seed": 3,
+  "progression": ["Em7", "Cmaj7", "G6", "D/F#", "Em7", "Cmaj7", "Am7", "Bsus4:0.5", "B7:0.5"],
+  "tracks": [
+    {
+      "name": "fingerpicked",
+      "instrument": "guitar_clean",
+      "part": "arpeggio",
+      "pattern": "0..3..2.4..3..5.",
+      "sustain": "ring",
+      "params": {"brightness": 0.55},
+      "pan": -0.25,
+      "volume": 0,
+      "fx": [
+        {"type": "chorus", "rate": 0.6, "depth": 2.5, "mix": 0.35},
+        {"type": "reverb", "decay": 2.8, "mix": 0.28, "predelay": "1/32"}
+      ]
+    },
+    {
+      "name": "strum",
+      "instrument": "guitar_electric",
+      "part": "strum",
+      "pattern": "D.......d.....u.",
+      "params": {"brightness": 0.45, "drive": 0.3},
+      "pan": 0.35,
+      "volume": -7,
+      "fx": [
+        {"type": "chorus", "mix": 0.5},
+        {"type": "delay", "time": "3/16", "feedback": 0.3, "mix": 0.2, "tone": 2500},
+        {"type": "reverb", "decay": 3.5, "mix": 0.35}
+      ]
+    },
+    {
+      "name": "bass",
+      "instrument": "bass_finger",
+      "part": "bass",
+      "pattern": "R-------R---5-r.",
+      "volume": -4
+    },
+    {
+      "name": "drums",
+      "instrument": "drums",
+      "part": "drums",
+      "patterns": {
+        "kick":   "x.........x.....",
+        "rim":    "........x.......",
+        "shaker": "..o...o...o...oo"
+      },
+      "volume": -9,
+      "fx": [{"type": "reverb", "decay": 1.2, "mix": 0.15}]
+    }
+  ],
+  "master": {
+    "fx": [
+      {"type": "compressor", "threshold": -20, "ratio": 2.5},
+      {"type": "lofi", "wow": 0.15, "bits": 16, "rate": 44100, "hiss": 0.1, "crackle": 0.0, "tone": 9000},
+      {"type": "limiter", "input": 5, "ceiling": -1}
+    ],
+    "normalize": -1.0
+  }
+}

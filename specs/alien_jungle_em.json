@@ -1,0 +1,76 @@
+{
+  "name": "alien_jungle_em",
+  "description": "Alien sounds for jungle drums: swooping FM signal calls, syncopated metallic blips, ring-modded warbling atmosphere. E minor, 160 bpm. No drums (per request scope).",
+  "bpm": 160,
+  "key": "E minor",
+  "bars": 8,
+  "seed": 11,
+  "progression": ["Em9:4", "Cmaj7#11:2", "Bm7:2"],
+  "character": {"preset": "warm", "pitch_cents": 4},
+  "tracks": [
+    {
+      "name": "signal_calls",
+      "instrument": "fm",
+      "part": "notes",
+      "repeat_beats": 16,
+      "params": {"ratio": 1.41, "index": 2.2, "index_decay": 0.6, "attack": 0.01, "sustain": 0.7, "release": 0.35, "feedback": 0.2},
+      "notes": [
+        {"n": "E5",  "t": 0,    "d": 1.5,  "v": 0.85, "p": {"bend": 12, "bend_time": 0.25}},
+        {"n": "G5",  "t": 2.5,  "d": 0.5,  "v": 0.6},
+        {"n": "F#5", "t": 3,    "d": 0.75, "v": 0.7,  "p": {"bend": -2, "bend_time": 0.08}},
+        {"n": "B4",  "t": 4,    "d": 2.5,  "v": 0.8,  "p": {"bend": -12, "bend_time": 0.6, "vibrato": 0.4}},
+        {"n": "D5",  "t": 8,    "d": 0.75, "v": 0.7},
+        {"n": "E5",  "t": 8.75, "d": 0.75, "v": 0.75, "p": {"bend": 5, "bend_time": 0.1}},
+        {"n": "B5",  "t": 10,   "d": 3,    "v": 0.8,  "p": {"bend": 7, "bend_time": 0.4, "vibrato": 0.7, "vib_rate": 5}},
+        {"n": "G5",  "t": 14,   "d": 1,    "v": 0.65},
+        {"n": "F#5", "t": 15,   "d": 1,    "v": 0.7,  "p": {"bend": -1, "bend_time": 0.3}}
+      ],
+      "pan": 0.1,
+      "volume": -3,
+      "fx": [
+        {"type": "ringmod", "freq": "B5", "mix": 0.18},
+        {"type": "delay", "time": "3/16", "feedback": 0.45, "mix": 0.3, "tone": 3000},
+        {"type": "reverb", "decay": 3.5, "mix": 0.3}
+      ]
+    },
+    {
+      "name": "blips",
+      "instrument": "fm",
+      "part": "arpeggio",
+      "pattern": "0..3.5..2.4..61.0..4.2..5.3.6...",
+      "sustain": "pattern",
+      "octave": 5,
+      "voicing": "close",
+      "params": {"ratio": 3.5, "index": 4, "index_decay": 0.04, "attack": 0.001, "decay": 0.12, "sustain": 0.0, "release": 0.05},
+      "pan": -0.3,
+      "volume": -1,
+      "fx": [
+        {"type": "ringmod", "freq": 620, "mix": 0.35, "sweep": 0.6, "rate": "2/1"},
+        {"type": "autofilter", "low": 900, "high": 7000, "rate": "4/1", "q": 2.5},
+        {"type": "delay", "time": "1/8d", "feedback": 0.35, "mix": 0.25},
+        {"type": "reverb", "decay": 2, "mix": 0.2}
+      ]
+    },
+    {
+      "name": "atmosphere",
+      "instrument": "m1_pad",
+      "part": "chords",
+      "octave": 3,
+      "params": {"air": 0.8, "attack": 1.2, "cutoff": 2500},
+      "volume": -12,
+      "fx": [
+        {"type": "ringmod", "freq": "E4", "mix": 0.3, "sweep": 0.25, "rate": "4/1"},
+        {"type": "wobble", "cents": 18, "rate": 0.4, "stereo": 0.4},
+        {"type": "reverb", "decay": 6, "mix": 0.5},
+        {"type": "width", "amount": 1.15}
+      ]
+    }
+  ],
+  "master": {
+    "fx": [
+      {"type": "highpass", "freq": 110},
+      {"type": "compressor", "threshold": -18, "ratio": 2.5},
+      {"type": "limiter", "input": 4, "ceiling": -1}
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "lofi_jazz_dm",
+  "description": "Dusty lofi hip hop loop, D minor, ii-V-i with 9ths",
+  "bpm": 82,
+  "key": "D minor",
+  "bars": 4,
+  "swing": 0.45,
+  "progression": ["i9", "iv9", "VIImaj7", "V7"],
+  "tracks": [
+    {"name": "keys", "instrument": "epiano", "part": "chords", "pattern": "x-----x---x-----",
+     "voicing": "spread", "roll_ms": 12, "volume": -2,
+     "fx": [{"type": "tremolo", "rate": "1/8", "depth": 0.25, "stereo": true}, {"type": "reverb", "decay": 2, "mix": 0.2}]},
+    {"name": "bass", "instrument": "bass_finger", "part": "bass", "pattern": "R-----R-.r..5-..", "volume": -3},
+    {"name": "melody", "instrument": "bell", "part": "notes", "repeat_beats": 8, "volume": -12, "pan": 0.3,
+     "notes": [["A5", 0.5, 1], ["F5", 2, 0.5], ["E5", 3, 1.5], ["D5", 4.5, 0.5], ["C6", 6, 1.5]],
+     "fx": [{"type": "delay", "time": "1/8d", "feedback": 0.4, "mix": 0.3}]},
+    {"name": "drums", "instrument": "drums", "part": "drums", "preset": "lofi",
+     "voices": {"kick": {"tune": -1}, "snare": {"tone": 0.7}}, "volume": -4, "play_bars": "2-4"}
+  ],
+  "master": {"fx": [
+    {"type": "lofi", "wow": 0.4, "crackle": 0.35, "hiss": 0.3, "tone": 6000, "bits": 12},
+    {"type": "compressor", "threshold": -18, "ratio": 3},
+    {"type": "limiter", "input": 6}
+  ]}
+}

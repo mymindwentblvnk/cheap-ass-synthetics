@@ -1,0 +1,127 @@
+{
+  "name": "house_90s_organ",
+  "description": "90s house: M1-style bass organ, piano-house stabs from bar 5, airy pad, 909-style kit",
+  "bpm": 123,
+  "key": "A minor",
+  "bars": 8,
+  "progression": "i7 i7 iv9 bVII",
+  "humanize": {
+    "timing_ms": 2,
+    "velocity": 0.05
+  },
+  "tracks": [
+    {
+      "name": "organ_bass",
+      "instrument": "m1_organ",
+      "part": "bass",
+      "pattern": "R..R..8.R..R.r8.",
+      "octave": 2,
+      "params": {
+        "perc": 0.8,
+        "sustain": 0.45
+      },
+      "volume": 1,
+      "fx": [
+        {
+          "type": "compressor",
+          "threshold": -16,
+          "ratio": 3
+        },
+        {
+          "type": "reverb",
+          "decay": 0.8,
+          "mix": 0.08
+        }
+      ]
+    },
+    {
+      "name": "piano",
+      "instrument": "m1_piano",
+      "part": "chords",
+      "pattern": "piano_house",
+      "voicing": "spread",
+      "volume": -1,
+      "pan": 0.1,
+      "play_bars": "5-8",
+      "fx": [
+        {
+          "type": "chorus",
+          "mix": 0.3
+        },
+        {
+          "type": "delay",
+          "time": "1/8d",
+          "feedback": 0.25,
+          "mix": 0.15
+        },
+        {
+          "type": "reverb",
+          "decay": 1.8,
+          "mix": 0.2
+        }
+      ]
+    },
+    {
+      "name": "pad",
+      "instrument": "m1_pad",
+      "part": "chords",
+      "volume": -7,
+      "fx": [
+        {
+          "type": "pump",
+          "rate": "1/4",
+          "depth": 0.5
+        },
+        {
+          "type": "reverb",
+          "decay": 3,
+          "mix": 0.3
+        },
+        {
+          "type": "width",
+          "amount": 1.5
+        }
+      ]
+    },
+    {
+      "name": "drums",
+      "instrument": "drums",
+      "part": "drums",
+      "preset": "house",
+      "params": {
+        "kit": "909"
+      },
+      "patterns": {
+        "ride": "..x...x...x...x."
+      },
+      "volume": -9,
+      "fx": [
+        {
+          "type": "reverb",
+          "decay": 0.9,
+          "mix": 0.08
+        }
+      ],
+      "voices": {
+        "kick": {
+          "tune": 0.5,
+          "decay": 0.9
+        }
+      }
+    }
+  ],
+  "master": {
+    "fx": [
+      {
+        "type": "compressor",
+        "threshold": -16,
+        "ratio": 2.5
+      },
+      {
+        "type": "limiter",
+        "input": 5,
+        "ceiling": -1
+      }
+    ]
+  }
+}
