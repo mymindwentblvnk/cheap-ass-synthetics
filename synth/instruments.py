@@ -438,3 +438,18 @@ def get_instrument(name: str) -> Instrument:
 
 
 from . import character, m1  # noqa: E402,F401  (registers m1_* instruments + character fx)
+
+
+def _register_voice():
+    from .voice import PHONEMES, VOICE_TYPES, sing
+    INSTRUMENTS["voice"] = Instrument(
+        "voice", sing,
+        "From-scratch formant singing synth (vintage computer-singer timbre). Use part 'notes' with per-note "
+        "'lyric' (dictionary words) or 'ph' phonemes. Renders the whole line continuously (glides, coarticulation).",
+        kind="voice", octave=4, voicing="root",
+        params={"voice": f"{'|'.join(VOICE_TYPES)} (female)", "vibrato": "semitones (0.35)", "vib_rate": "Hz (5.4)",
+                "breath": "0-0.3 breathiness (by voice)", "brightness": "0-1 (0.5)", "portamento": "s glide (0.07)",
+                "drift_cents": "slow pitch wander (6)", "phonemes": " ".join(sorted(PHONEMES))})
+
+
+_register_voice()

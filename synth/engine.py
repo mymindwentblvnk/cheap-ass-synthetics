@@ -268,7 +268,10 @@ def build_events(spec: dict, track: dict, tm: Timing, key: Key | None, slots, rn
                 np_ = {}
                 if isinstance(ent, dict):
                     n, st, du, v = ent.get("n"), ent.get("t", 0), ent.get("d", 1), ent.get("v", 0.8)
-                    np_ = ent.get("p", {})
+                    np_ = dict(ent.get("p", {}))
+                    for k in ("lyric", "ph"):
+                        if k in ent:
+                            np_[k] = ent[k]
                 else:
                     n, st, du, *rest = ent
                     v = rest[0] if rest else 0.8
@@ -399,6 +402,12 @@ def render(spec: dict, sr: int | None = None, seed: int | None = None) -> Render
         infos[name] = info
         params = dict(tr.get("params", {}))
         notes_rendered = []
+        if inst.kind == "voice":
+            span = max([e.t + e.dur for e in events] + [tm.loop_s]) + 1.0
+            events_v = list(events)
+            events = []  # rendered as one continuous line below
+            notes_rendered.append((0, inst.fn(events_v, int(span * sr), sr, rng, **params)))
+            all_events[name] = events_v
         for e in events:
             p = {**params, **e.params}
             if inst.kind == "drums":
@@ -475,6 +484,11 @@ def describe(spec: dict) -> str:
         rng_notes = [e.note for e in events if isinstance(e.note, int)]
         span = f"{midi_to_name(min(rng_notes), flats)}..{midi_to_name(max(rng_notes), flats)}" if rng_notes else ""
         lines.append(f"  track {name!r}: {tr['instrument']} / {info['part']}, {len(events)} events {span}")
+        lyr = [(e.t, e.params.get("lyric") or e.params.get("ph")) for e in events if e.params.get("lyric") or e.params.get("ph")]
+        if lyr:
+            bar_s = tm.bar_s
+            lines.append("      lyrics: " + " ".join(f"[bar {int(t / bar_s) + 1}] {l}" if i == 0 or int(t / bar_s) != int(lyr[i - 1][0] / bar_s) else l
+                                             for i, (t, l) in enumerate(lyr)))
         for start, chord, v in info.get("voicings", [])[:8]:
             lines.append(f"      {chord.name(flats):<8} voiced {' '.join(midi_to_name(n, flats) for n in v)}")
     return "\n".join(lines)

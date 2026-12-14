@@ -63,6 +63,7 @@ Iterate on feedback by editing the spec (keep a new file per variation: `<name>_
   - Drums: preset `house`/`deep_house`/`garage` with `"params": {"kit": "909"}`. The 909 kick is heavy: start the drum track around -9 dB and check `sub <60` stays under ~35%.
 - Alien / sci-fi: `fm` with inharmonic `ratio` (1.41, 3.5, 7.13) and per-note `bend` swoops / `vibrato` (theremin = `index: 0` + vibrato) via `notes` part `"p"` params; `ringmod` (clangy sidebands, `sweep` for movement); `wobble` 10-20 cents on pads; long reverb + dotted delays. Ringmod adds out-of-key partials on purpose.
 - Jungle / DnB (160-175 bpm): leave space for breaks and sub — master `highpass` ~100 Hz on melodic layers; syncopated 2-bar arps (32-step patterns); phrases in 4/8-bar spans; dotted-8th/3-16 delays.
+- Vocals / singing: `voice` instrument (own formant synth, vintage computer-singer timbre — say so). Write lyrics one syllable per note with `ph` phonemes for anything not in the dictionary; melody on chord tones, long held vowels, phrase per 4 bars with breath gaps. Keep `brightness` ~0.8 and check `mid 1k-4k` ≥ 15% (intelligibility). If the user names a loop to sing over, match its key/bpm/bars/progression and offer a preview mix with it.
 - Folk / acoustic: `guitar_clean` strum `pop`/`ballad`, maybe `waltz` in 3/4, light reverb.
 - Rock: `guitar_electric` + `amp` fx (gain 0.5-0.8), `power` voicing, strum `driving`/`eighths` or `palm8`, `rock` drums.
 

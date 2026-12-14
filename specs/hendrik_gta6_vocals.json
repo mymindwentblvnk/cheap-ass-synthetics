@@ -1,0 +1,57 @@
+{
+  "name": "hendrik_gta6_vocals",
+  "description": "Slow sung vocal line (from-scratch formant singer) about Hendrik playing too much GTA 6. E minor, 160 bpm, 16 bars, fits jungle_pads_em (Em9 | Cmaj9 | Am9 | Bm7, 4 bars each).",
+  "bpm": 160,
+  "key": "E minor",
+  "bars": 16,
+  "seed": 7,
+  "progression": ["Em9:4", "Cmaj9:4", "Am9:4", "Bm7:4"],
+  "character": "warm",
+  "tracks": [
+    {
+      "name": "vocal",
+      "instrument": "voice",
+      "part": "notes",
+      "params": {"voice": "female", "vibrato": 0.4, "brightness": 0.8},
+      "humanize": {"timing_ms": 8},
+      "notes": [
+        {"n": "B4",  "t": 0,    "d": 2,   "v": 0.85, "lyric": "Hen",   "ph": "HH EH N"},
+        {"n": "G4",  "t": 2,    "d": 3,   "v": 0.8,  "lyric": "drik",  "ph": "D R IH K"},
+        {"n": "E4",  "t": 6,    "d": 1.5, "v": 0.75, "lyric": "where"},
+        {"n": "F#4", "t": 7.5,  "d": 1.5, "v": 0.75, "lyric": "did"},
+        {"n": "G4",  "t": 9,    "d": 2,   "v": 0.8,  "lyric": "you"},
+        {"n": "F#4", "t": 11,   "d": 4,   "v": 0.85, "lyric": "go"},
+
+        {"n": "E5",  "t": 16,   "d": 2,   "v": 0.9,  "lyric": "lost"},
+        {"n": "D5",  "t": 18,   "d": 1.5, "v": 0.75, "lyric": "in"},
+        {"n": "B4",  "t": 20,   "d": 2,   "v": 0.85, "lyric": "Vice",  "ph": "V AY S"},
+        {"n": "G4",  "t": 22,   "d": 1.5, "v": 0.75, "lyric": "Ci",    "ph": "S IH"},
+        {"n": "A4",  "t": 23.5, "d": 1.5, "v": 0.75, "lyric": "ty",    "ph": "T IY"},
+        {"n": "G4",  "t": 25,   "d": 5,   "v": 0.85, "lyric": "glow"},
+
+        {"n": "E4",  "t": 32,   "d": 1,   "v": 0.8,  "lyric": "G",     "ph": "JH IY"},
+        {"n": "G4",  "t": 33,   "d": 1,   "v": 0.8,  "lyric": "T",     "ph": "T IY"},
+        {"n": "A4",  "t": 34,   "d": 2,   "v": 0.85, "lyric": "A",     "ph": "EY"},
+        {"n": "C5",  "t": 36,   "d": 2,   "v": 0.9,  "lyric": "six"},
+        {"n": "B4",  "t": 38,   "d": 2,   "v": 0.8,  "lyric": "all"},
+        {"n": "A4",  "t": 40,   "d": 2,   "v": 0.8,  "lyric": "night"},
+        {"n": "G4",  "t": 42,   "d": 4,   "v": 0.85, "lyric": "long"},
+
+        {"n": "F#4", "t": 48,   "d": 2,   "v": 0.8,  "lyric": "come"},
+        {"n": "A4",  "t": 50,   "d": 2,   "v": 0.8,  "lyric": "back"},
+        {"n": "B4",  "t": 52,   "d": 3,   "v": 0.9,  "lyric": "home"},
+        {"n": "A4",  "t": 55,   "d": 1.5, "v": 0.75, "lyric": "friend"},
+        {"n": "F#4", "t": 57,   "d": 1,   "v": 0.75, "lyric": "you've"},
+        {"n": "D4",  "t": 58,   "d": 1.5, "v": 0.75, "lyric": "been"},
+        {"n": "F#4", "t": 60,   "d": 3.5, "v": 0.85, "lyric": "gone"}
+      ],
+      "fx": [
+        {"type": "eq", "bands": [{"type": "peak", "freq": 3000, "gain": 2.5, "q": 1.0}, {"type": "peak", "freq": 300, "gain": -2, "q": 1.0}]},
+        {"type": "compressor", "threshold": -20, "ratio": 3},
+        {"type": "delay", "time": "3/8", "feedback": 0.3, "mix": 0.15, "tone": 3500},
+        {"type": "reverb", "decay": 3.2, "mix": 0.28, "width": 0.7}
+      ]
+    }
+  ],
+  "master": {"fx": [{"type": "limiter", "input": 2, "ceiling": -1}]}
+}

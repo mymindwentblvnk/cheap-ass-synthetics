@@ -78,6 +78,18 @@ Patterns are strings on a step grid. Spaces and `|` are ignored. A pattern whose
 ```
 `[note, start_beat, dur_beats, velocity?, params?]` or dict with `"p": {...}` for per-note instrument params (e.g. `{"bend": 12, "vibrato": 0.5}` on `fm`); beats are quarter notes from loop start. `"A4+C5"` = dyad. `repeat_beats` repeats the phrase through the loop.
 
+### vocals (`voice` instrument)
+
+From-scratch formant singer. Use a `notes` part; each note carries `"lyric"` (looked up in the built-in
+dictionary, `synth/voice.py: WORDS`) and/or `"ph"` phonemes (ARPAbet-like, one syllable per note):
+vowels `AA AE AH AO EH ER IH IY UH UW AX`, diphthongs `AY EY OW AW OY`, consonants `M N NG L R W Y S Z SH ZH F V TH DH HH P B T D K G CH JH`.
+
+```json
+{"instrument": "voice", "part": "notes", "params": {"voice": "female", "vibrato": 0.4, "brightness": 0.8},
+ "notes": [{"n": "B4", "t": 0, "d": 2, "lyric": "Hen", "ph": "HH EH N"}, {"n": "G4", "t": 2, "d": 3, "lyric": "go"}]}
+```
+Voice types: `female`, `male`, `child`, `robot`. The line renders continuously (glides, vibrato on held vowels, consonants sung slightly ahead of the beat). Long notes (≥1.5 beats) sound best; keep it syllabic.
+
 ### drums part
 
 ```json
