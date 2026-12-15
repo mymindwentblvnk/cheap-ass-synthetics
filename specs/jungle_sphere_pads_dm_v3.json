@@ -1,0 +1,299 @@
+{
+  "name": "jungle_sphere_pads_dm_v3",
+  "description": "Jungle pads v3: v2 cleaned up (less hiss/air/bitcrush, softer ride). D minor, 160 bpm, 4 bars, Amen-style break + sub",
+  "bpm": 160,
+  "key": "D minor",
+  "bars": 4,
+  "seed": 11,
+  "progression": [
+    "Dm9:2",
+    "Bbmaj9:1",
+    "Gm9:0.5",
+    "A7sus4:0.5"
+  ],
+  "character": "clean",
+  "tracks": [
+    {
+      "name": "sphere",
+      "instrument": "m1_pad",
+      "part": "chords",
+      "voicing": "spread",
+      "octave": 4,
+      "params": {
+        "air": 0.2,
+        "attack": 0.9,
+        "release": 2.0,
+        "cutoff": 5500
+      },
+      "volume": 1,
+      "fx": [
+        {
+          "type": "highpass",
+          "freq": 180
+        },
+        {
+          "type": "wobble",
+          "cents": 9,
+          "rate": 0.45,
+          "flutter": 0.6,
+          "stereo": 0.15
+        },
+        {
+          "type": "autofilter",
+          "low": 1500,
+          "high": 8000,
+          "rate": "4/1",
+          "q": 0.8
+        },
+        {
+          "type": "chorus",
+          "rate": 0.25,
+          "depth": 5,
+          "mix": 0.25
+        },
+        {
+          "type": "reverb",
+          "decay": 5.5,
+          "mix": 0.35,
+          "predelay": "1/16",
+          "width": 0.6
+        },
+        {
+          "type": "width",
+          "amount": 0.8
+        }
+      ]
+    },
+    {
+      "name": "glass",
+      "instrument": "fm",
+      "part": "chords",
+      "voicing": "spread",
+      "octave": 6,
+      "pattern": "x-------------------------------",
+      "params": {
+        "ratio": 2.0,
+        "index": 0.8,
+        "index_decay": 0.8,
+        "attack": 0.4,
+        "decay": 2.0,
+        "sustain": 0.5,
+        "release": 2.5,
+        "vibrato": 0.06,
+        "vib_rate": 4.2
+      },
+      "pan": 0.2,
+      "volume": -11,
+      "fx": [
+        {
+          "type": "highpass",
+          "freq": 180
+        },
+        {
+          "type": "wobble",
+          "cents": 6,
+          "rate": 0.3,
+          "stereo": 0.15
+        },
+        {
+          "type": "delay",
+          "time": "3/8",
+          "feedback": 0.45,
+          "mix": 0.3,
+          "tone": 4500
+        },
+        {
+          "type": "reverb",
+          "decay": 7,
+          "mix": 0.55,
+          "width": 0.6
+        },
+        {
+          "type": "width",
+          "amount": 0.65
+        }
+      ],
+      "max_voices": 3
+    },
+    {
+      "name": "halo",
+      "instrument": "pad",
+      "part": "chords",
+      "voicing": "power",
+      "octave": 5,
+      "params": {
+        "cutoff": 10000,
+        "attack": 1.8,
+        "release": 3,
+        "detune": 10,
+        "voices": 6
+      },
+      "pan": -0.2,
+      "volume": -9,
+      "fx": [
+        {
+          "type": "highpass",
+          "freq": 180
+        },
+        {
+          "type": "lowpass",
+          "freq": 5000
+        },
+        {
+          "type": "highpass",
+          "freq": 800
+        },
+        {
+          "type": "wobble",
+          "cents": 12,
+          "rate": 0.2,
+          "stereo": 0.2
+        },
+        {
+          "type": "reverb",
+          "decay": 8,
+          "mix": 0.5,
+          "width": 0.6
+        },
+        {
+          "type": "width",
+          "amount": 0.55
+        }
+      ]
+    },
+    {
+      "name": "break",
+      "instrument": "drums",
+      "part": "drums",
+      "preset": "amen",
+      "params": {
+        "tune": 2
+      },
+      "voices": {
+        "kick": {
+          "tune": 1,
+          "decay": 0.55
+        },
+        "snare": {
+          "tone": 0.35,
+          "tune": 3,
+          "decay": 0.9
+        },
+        "ride": {
+          "decay": 0.45
+        },
+        "crash": {
+          "decay": 0.5
+        }
+      },
+      "humanize": {
+        "timing_ms": 3,
+        "velocity": 0.1
+      },
+      "volume": -4,
+      "fx": [
+        {
+          "type": "highpass",
+          "freq": 60
+        },
+        {
+          "type": "eq",
+          "bands": [
+            {
+              "type": "peak",
+              "freq": 150,
+              "gain": -4,
+              "q": 0.9
+            },
+            {
+              "type": "peak",
+              "freq": 3500,
+              "gain": 2,
+              "q": 0.8
+            }
+          ]
+        },
+        {
+          "type": "compressor",
+          "threshold": -16,
+          "ratio": 4
+        },
+        {
+          "type": "saturate",
+          "amount": 0.15
+        },
+        {
+          "type": "reverb",
+          "decay": 0.6,
+          "mix": 0.08
+        },
+        {
+          "type": "lowpass",
+          "freq": 7000
+        }
+      ],
+      "patterns": {
+        "ride": "x.o.x.o.x.o.x.o. x.o.x.o.x.o.x.o. x.o.x.o.x.o.x.o. x.o.x.o.x.o....."
+      }
+    },
+    {
+      "name": "sub",
+      "instrument": "sub",
+      "part": "bass",
+      "octave": 1,
+      "sustain": "pattern",
+      "pattern": "R-------..R----- R-----..R-..R--- R-------..R----- R-----R.R-----R.",
+      "params": {
+        "drive": 0.2,
+        "release": 0.08
+      },
+      "humanize": {
+        "timing_ms": 0,
+        "velocity": 0.0
+      },
+      "volume": -16,
+      "fx": [
+        {
+          "type": "lowpass",
+          "freq": 220
+        }
+      ]
+    }
+  ],
+  "master": {
+    "fx": [
+      {
+        "type": "eq",
+        "bands": [
+          {
+            "type": "peak",
+            "freq": 400,
+            "gain": -2.5,
+            "q": 0.8
+          },
+          {
+            "type": "peak",
+            "freq": 2500,
+            "gain": -1,
+            "q": 0.7
+          },
+          {
+            "type": "highshelf",
+            "freq": 5000,
+            "gain": 1.5
+          }
+        ]
+      },
+      {
+        "type": "compressor",
+        "threshold": -20,
+        "ratio": 2
+      },
+      {
+        "type": "limiter",
+        "input": 0,
+        "ceiling": -1
+      }
+    ]
+  }
+}
