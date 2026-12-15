@@ -83,6 +83,13 @@ DRUMS = {  # X accent, x normal, o ghost
     "waltz": {"kick": "x...........", "snare": "....x...x...", "hat": "x.x.x.x.x.x."},
     "house": {"kick": "x...x...x...x...", "clap": "....x.......x...", "ohat": "..x...x...x...x.", "hat": "xo..xo..xo..xo.."},
     "deep_house": {"kick": "x...x...x...x...", "rim": "...x.....x....x.", "ohat": "..x...x...x...x.", "shaker": "xoxoxoxoxoxoxoxo"},
+    # Amen-style 4-bar break (pattern only, played on the synth kit). Use at 160-175 bpm for jungle/DnB.
+    "amen": {
+        "kick":  "x.x.......xx.... x.x.......xx.... x.x.......x..... ..xx......x.....",
+        "snare": "....X..o.o..x..o ....X..o.o..x..o ....X..o.o....x. .o..X..o.o....x.",
+        "ride":  "x.x.x.x.x.x.x.x. x.x.x.x.x.x.x.x. x.x.x.x.x.x.x.x. x.x.x.x.x.......",
+        "crash": "................ ................ ................ ..........x.....",
+    },
     "garage": {"kick": "x.....x...x.....", "snare": "....x.......x...", "hat": "..x...x...x...xx", "rim": ".......x.....x.."},
     "none": {},
 }
